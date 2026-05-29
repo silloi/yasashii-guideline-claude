@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>やさしい日本語の作り方｜在留支援のためのやさしい日本語ガイドライン</title>
+  <meta name="description" content="「在留支援のためのやさしい日本語ガイドライン」のメイン内容『やさしい日本語の作り方のポイント』を、3つのステップで学べるインタラクティブな学習アプリです。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 進捗バー -->
+  <div id="progress-rail" aria-hidden="true"><div id="progress-fill"></div></div>
+
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <a href="#top" class="brand" aria-label="トップへ">
+      <span class="brand-mark">や</span>
+      <span class="brand-text">やさしい日本語の作り方</span>
+    </a>
+    <nav class="header-nav" id="header-nav">
+      <a href="#step1">ステップ1</a>
+      <a href="#step2">ステップ2</a>
+      <a href="#step3">ステップ3</a>
+      <a href="#practice">演習</a>
+      <a href="#playground">体験</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ヒーロー -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="hero-eyebrow">在留支援のためのやさしい日本語ガイドライン</p>
+        <h1 class="hero-title">やさしい日本語の<br />作り方のポイント</h1>
+        <p class="hero-lead">
+          日本に住む外国人にも「しっかり伝わる」文章は、<strong>3つのステップ</strong>で作れます。<br />
+          このアプリでは、ガイドラインのメイン内容を、例文を見ながらステップごとに学べます。
+        </p>
+        <div class="hero-steps">
+          <a class="hero-step" href="#step1">
+            <span class="hs-num">1</span>
+            <span class="hs-body">
+              <strong>日本人にわかりやすい文章</strong>
+              <small>まずは簡潔に整理する</small>
+            </span>
+          </a>
+          <span class="hero-arrow">→</span>
+          <a class="hero-step" href="#step2">
+            <span class="hs-num">2</span>
+            <span class="hs-body">
+              <strong>外国人にもわかりやすい文章</strong>
+              <small>言葉と表記に配慮する</small>
+            </span>
+          </a>
+          <span class="hero-arrow">→</span>
+          <a class="hero-step" href="#step3">
+            <span class="hs-num">3</span>
+            <span class="hs-body">
+              <strong>わかりやすさの確認</strong>
+              <small>相手に確認してもらう</small>
+            </span>
+          </a>
+        </div>
+        <a href="#step1" class="btn btn-primary hero-cta">学習をはじめる</a>
+      </div>
+    </section>
+
+    <!-- なぜ必要か -->
+    <section class="why">
+      <div class="container">
+        <h2 class="section-mini-title">なぜ「やさしい日本語」？</h2>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-stat">約293<span>万人</span></div>
+            <p>日本に住む外国人の数（2019年末）。この30年で約3倍に増えています。</p>
+          </div>
+          <div class="why-card">
+            <div class="why-stat">76<span>％</span></div>
+            <p>「希望する情報発信言語」として<strong>やさしい日本語</strong>を選んだ人の割合。英語(68%)より多い結果に。</p>
+          </div>
+          <div class="why-card">
+            <div class="why-stat">9<span>言語</span></div>
+            <p>上位10の国籍・地域の公用語だけでもこれだけ。多言語翻訳だけでは限界があります。</p>
+          </div>
+        </div>
+        <p class="why-note">
+          やさしい日本語は、難しい言葉を言い換えるなど、<strong>相手に配慮したわかりやすい日本語</strong>のことです。
+          このガイドラインは、お知らせなどの「書き言葉」に焦点をあてています。
+        </p>
+      </div>
+    </section>
+
+    <!-- ステップ本体（JSで描画） -->
+    <div id="steps-root"></div>
+
+    <!-- 演習 -->
+    <section id="practice" class="practice">
+      <div class="container">
+        <h2 class="section-title"><span class="section-kicker">演習問題</span>クイズに挑戦してみよう</h2>
+        <p class="section-desc">学んだポイントを使って、実際に書き換えてみましょう。自分で考えてから答えを確認できます。</p>
+        <div id="quiz-root"></div>
+      </div>
+    </section>
+
+    <!-- 体験プレイグラウンド -->
+    <section id="playground" class="playground">
+      <div class="container">
+        <h2 class="section-title"><span class="section-kicker">セルフチェック</span>文章をチェックしてみよう</h2>
+        <p class="section-desc">
+          作った文章を貼り付けると、ガイドラインのポイントに沿って「気になる点」を自動で見つけます。
+          ※簡易チェックです。最後は必ずステップ3（人による確認）を行いましょう。
+        </p>
+        <div class="pg-wrap">
+          <textarea id="pg-input" placeholder="ここに日本語の文章を入力してください。&#10;例：４月は引っ越しする方が増えるため、窓口が混雑し、問合せの電話もつながりにくくなりますので、お手続きはお早めにお願いします。"></textarea>
+          <div class="pg-actions">
+            <button class="btn btn-primary" id="pg-check">チェックする</button>
+            <button class="btn btn-ghost" id="pg-sample">例文を入れる</button>
+            <button class="btn btn-ghost" id="pg-clear">消す</button>
+          </div>
+          <div id="pg-result" class="pg-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ツール・参考 -->
+    <section id="tools" class="tools">
+      <div class="container">
+        <h2 class="section-title"><span class="section-kicker">第3章</span>書き換えに役立つツール</h2>
+        <p class="section-desc">専門家が開発した、日本語の難易度を無料で調べられるツールです。</p>
+        <div class="tools-grid" id="tools-root"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-title">在留支援のためのやさしい日本語ガイドライン</p>
+      <p class="footer-sub">出入国在留管理庁・文化庁（2020年8月）</p>
+      <p class="footer-note">
+        本アプリは上記ガイドラインの第2章「やさしい日本語の作り方のポイント」を、学習しやすいように再構成した非公式の教材です。
+        例文・データはガイドラインおよび別冊「やさしい日本語書き換え例」から引用しています。
+      </p>
+    </div>
+    <button id="to-top" class="to-top" aria-label="トップへ戻る">↑</button>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
